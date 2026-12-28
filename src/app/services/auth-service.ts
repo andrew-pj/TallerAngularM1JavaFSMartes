@@ -3,7 +3,7 @@ import { Service, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, switchMap, tap, throwError } from 'rxjs';
 import { Usuario } from '../models/usuario';
 
-const LLAVE_TOKEN = 'huella_token';
+export const LLAVE_TOKEN = 'huella_token';
 
 interface RespuestaLogin {
   token: string;
