@@ -2,6 +2,7 @@ package co.huellaamiga.api.error;
 
 import co.huellaamiga.api.auth.NoAutenticadoException;
 import co.huellaamiga.api.mascota.MascotaNoExisteException;
+import co.huellaamiga.api.solicitud.AccesoDenegadoException;
 import co.huellaamiga.api.solicitud.SolicitudInvalidaException;
 import co.huellaamiga.api.solicitud.SolicitudNoExisteException;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,11 @@ public class ManejadorDeErrores {
     @ExceptionHandler(SolicitudInvalidaException.class)
     public ResponseEntity<ErrorDeApi> solicitudInvalida(SolicitudInvalidaException error) {
         return ResponseEntity.badRequest().body(new ErrorDeApi(error.getMessage()));
+    }
+
+    @ExceptionHandler(AccesoDenegadoException.class)
+    public ResponseEntity<ErrorDeApi> accesoDenegado(AccesoDenegadoException error) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ErrorDeApi(error.getMessage()));
     }
 
     @ExceptionHandler(NoAutenticadoException.class)

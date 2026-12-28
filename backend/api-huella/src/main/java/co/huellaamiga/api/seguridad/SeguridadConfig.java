@@ -5,6 +5,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -42,7 +43,10 @@ public class SeguridadConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(autorizacion -> autorizacion.anyRequest().permitAll());
+                .authorizeHttpRequests(autorizacion -> autorizacion
+                        .requestMatchers("/api/solicitudes/**").authenticated()
+                        .anyRequest().permitAll())
+                .oauth2ResourceServer(servidor -> servidor.jwt(Customizer.withDefaults()));
         return http.build();
     }
 
